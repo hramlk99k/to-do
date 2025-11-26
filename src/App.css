@@ -1,38 +1,122 @@
+/* App.css — Colorful Theme */
+
+:root {
+  /* Define some theme colors */
+  --bg-page: #f0f8ff;
+  --bg-card: #fff;
+  --bg-card-alt: #e8f7ff;
+  --color-text: #333;
+  --color-completed: #888;
+  --accent-primary: #ff6b6b;
+  --accent-secondary: #4d79ff;
+  --accent-success: #2ecc71;
+  --accent-delete: #ff4757;
+}
+
+body {
+  background-color: var(--bg-page);
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
 .App {
-  text-align: center;
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.input-container {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-container input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid var(--accent-secondary);
+  border-radius: 6px;
+  outline: none;
+}
+
+.input-container button {
+  padding: 10px 16px;
+  font-size: 16px;
+  border: none;
+  background-color: var(--accent-secondary);
   color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
-.App-link {
-  color: #61dafb;
+.input-container button:hover {
+  background-color: var(--accent-primary);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.filter-container {
+  margin-bottom: 20px;
+}
+
+.filter-container label {
+  margin-right: 15px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  padding: 12px 10px;
+  margin-bottom: 12px;
+  background-color: var(--bg-card-alt);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.task-list li:nth-child(even) {
+  background-color: var(--bg-card);
+}
+
+.task-list li input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-secondary);
+  cursor: pointer;
+}
+
+.task-info {
+  flex: 1;
+  margin-left: 12px;
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.task-info.completed {
+  text-decoration: line-through;
+  color: var(--color-completed);
+}
+
+.delete-btn {
+  padding: 6px 10px;
+  background-color: var(--accent-delete);
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: #e8494f;
 }
